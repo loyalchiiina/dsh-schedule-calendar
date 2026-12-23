@@ -1,3 +1,10 @@
+## 1.1.31 — 2026-12-23
+
+文档：README 排错小贴士里的报错示例补成完整路径
+
+- 把 `imported from ...\lib\mail\watcher.js` 的截断写法改为完整绝对路径（`C:\Users\Administrator\.dsh-official\local-plugins\dsh-schedule-calendar\lib\mail\watcher.js`），便于直接定位文件。
+- 生效方式：仅文档，无代码改动。
+
 ## 1.1.30 — 2026-12-23
 
 文档：README 新增「排错小贴士」——迁移后邮件不更新（只搬源码没带 node_modules）
