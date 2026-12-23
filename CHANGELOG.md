@@ -1,3 +1,10 @@
+## 1.1.30 — 2026-12-23
+
+文档：README 新增「排错小贴士」——迁移后邮件不更新（只搬源码没带 node_modules）
+
+- 新增一节：迁移到 `%USERPROFILE%\.dsh-official` 后 `accounts.lastError = Cannot find package 'imapflow'`、收信静默停更的判据与修法（插件包目录 `pnpm install --prod --config.auto-install-peers=false`，装完等 30 秒轮询自动恢复，不用重启）。
+- 生效方式：仅文档，无代码改动。
+
 ## 1.1.29 — 2026-12-23
 
 文档修正：link 安装必须先在插件包目录 `pnpm install --prod`

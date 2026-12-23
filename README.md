@@ -63,6 +63,10 @@ DSH 桌面端的侧边栏「日程助手」插件：城市天气（定点刷新�
 5. **完全退出 DSH 再启动**（宿主端无热重载）。左侧栏脚部出现「日程助手」按钮，点击打开右侧面板。
 6. 升级或重装本包源码目录后，重复第 3 步。
 
+## 排错小贴士
+
+- **迁移后邮件不更新 / 农历不显示**：从旧数据根 `~/.dsh` 搬到 `%USERPROFILE%\.dsh-official` 时只复制了源码目录、没带 `node_modules` → `data/mail-store.json` 的 `accounts.lastError` 会出现 `Cannot find package 'imapflow' imported from ...\lib\mail\watcher.js`，收信从此静默停更（界面不报错，只是永远停在旧日期）。修法：进插件包目录执行 `pnpm install --prod --config.auto-install-peers=false`（必须关 auto-install-peers，否则 pnpm 会把 `@deepseek-ai/dsh` 整套 600 多个包拉进来），装完等下一个 30 秒轮询自动恢复，**不用重启**。
+
 ## 数据与隐私
 
 - 数据只写本机插件包内 `data/store.json`，不上传任何服务器。
