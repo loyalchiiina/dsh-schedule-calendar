@@ -10,3 +10,6 @@ data/remind-state.json
 data/mail-files/
 data/remind-state.json*
 data/*.tmp
+
+# 迁移备份目录（含邮件正文/发票附件，绝不入库）
+data.prelink*/

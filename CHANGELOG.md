@@ -1,3 +1,11 @@
+## 1.1.29 — 2026-12-23
+
+文档修正：link 安装必须先在插件包目录 `pnpm install --prod`
+
+- README 安装段把旧路径 `~/.dsh/local-plugins` 与 `~/.dsh/profiles/desktop` 更正为 `%USERPROFILE%\.dsh-official\...`。
+- 新增【link 安装必做】：profile 里的 `pnpm install` 对 `link:` 只建 Junction，不安装被链接包自身 dependencies；漏做时邮件（imapflow / mailparser）与农历（solarlunar）模块会静默失效——界面无报错、只是永远收不到新邮件（2026-12-23 实测：同步停在 11-25，`accounts.lastError = Cannot find package 'imapflow'`）。
+- 补一句：升级/重装插件源码目录后必须重跑 `pnpm install --prod`。
+- 生效方式：仅文档与元数据，无代码改动。
 ## 1.1.28 — 2026-11-27
 
 侧栏左下角入口与「DeepSeek 网页面板」「视频墙」统一 30px 紧凑几何

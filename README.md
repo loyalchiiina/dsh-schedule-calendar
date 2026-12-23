@@ -54,12 +54,14 @@ DSH 桌面端的侧边栏「日程助手」插件：城市天气（定点刷新�
 
 > 桌面端 profile 由 Electron 独占，`dsh plugin --profile desktop` 会被拒绝，需手改 profile。
 
-1. 把本包放到 `~/.dsh/local-plugins/dsh-schedule-calendar`（或 `npm i dsh-schedule-calendar`）。
-2. 编辑 `~/.dsh/profiles/desktop/package.json`：
+1. 把本包放到 `%USERPROFILE%\.dsh-official\local-plugins\dsh-schedule-calendar`（或 `npm i dsh-schedule-calendar`）。
+2. 编辑 `%USERPROFILE%\.dsh-official\profiles\desktop\package.json`：
    - `dependencies` 增加：`"dsh-schedule-calendar": "link:<本包绝对路径>"`（npm 安装则写版本号）
    - `dsh.profile.bundles` 增加：`"dsh-schedule-calendar"`
-3. 在该 profile 目录执行 `pnpm install`。
-4. **完全退出 DSH 再启动**（宿主端无热重载）。左侧栏脚部出现「日程助手」按钮，点击打开右侧面板。
+3. **【link 安装必做】先在插件包目录执行 `pnpm install --prod`** —— profile 里的 `pnpm install` 对 `link:` 只建 Junction，**不会**安装被链接包自身的 dependencies；漏这一步，邮件（imapflow / mailparser）与农历（solarlunar）模块会静默失效（界面不报错，只是永远收不到新邮件）。
+4. 再在该 profile 目录执行 `pnpm install`。
+5. **完全退出 DSH 再启动**（宿主端无热重载）。左侧栏脚部出现「日程助手」按钮，点击打开右侧面板。
+6. 升级或重装本包源码目录后，重复第 3 步。
 
 ## 数据与隐私
 
